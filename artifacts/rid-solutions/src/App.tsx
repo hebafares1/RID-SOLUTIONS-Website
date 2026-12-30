@@ -193,12 +193,9 @@ function App() {
             </div>
           </div>
 
-          <h3 className="subhead">The original Saleem packaging</h3>
-          <p className="lead" style={{fontSize:15}}>Slim pouch and flat-pack formats are shown in the supplied frosted-clear and metallic-silver packaging. The original package artwork is presented unchanged.</p>
           <div className="wipes-pack-grid">
             {saleemWipesFormats.map(([file,caption])=><figure className="wipes-pack-card" key={file}><Photo name={file} alt={`Original Saleem Wet Wipes packaging: ${caption}`} className="wipes-pack-image"/><figcaption>{caption}</figcaption></figure>)}
           </div>
-          <p className="fine">Each individual sachet holds one large wet wipe. The larger pack is a zip bag containing several individually wrapped wipes.</p>
 
           <div className="split wipes-pack-details">
             <div>
