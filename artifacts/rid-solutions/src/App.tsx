@@ -8,22 +8,15 @@ const productLinks = [
 ];
 const saleemWipesFormats = [
   ['saleem-wipes-slim-frosted.jpg', 'Slim pouch · frosted clear'],
-  ['saleem-wipes-slim-metallic.jpg', 'Slim pouch · metallic silver'],
   ['saleem-wipes-flat-frosted.jpg', 'Flat pack · frosted clear'],
-  ['saleem-wipes-flat-metallic.jpg', 'Flat pack · metallic silver'],
 ];
 const saleemWipesMoments = [
   ['saleem-wipes-home.jpg', 'At home and in your bag'],
   ['saleem-wipes-travel-car.jpg', 'Road trips and travel'],
   ['saleem-wipes-body-refresh.jpg', 'Full-body refresh'],
   ['saleem-wipes-racket-kit.jpg', 'Tennis and padel'],
-  ['saleem-wipes-court-bag.jpg', 'Court-side carry'],
   ['saleem-wipes-post-sport.jpg', 'After sport and training'],
-  ['saleem-wipes-family-outdoors.jpg', 'Family and outdoor outings'],
   ['saleem-wipes-flight.jpg', 'Long flights'],
-  ['saleem-wipes-camping.jpg', 'Desert trips and camping'],
-  ['saleem-wipes-everyday.jpg', 'Everyday freshness'],
-  ['saleem-wipes-beach.jpg', 'Beach and marine activities'],
 ];
 const sectors = [
   ['Water treatment', 'Potable water disinfection; Legionella control in water networks; pipeline and distribution biofilm removal; wastewater and sewage; tanks, reservoirs and storage.'],
