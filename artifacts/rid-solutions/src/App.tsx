@@ -1,10 +1,29 @@
-import { useState, type ReactNode, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useState, type ReactNode, type CSSProperties, type FormEvent } from 'react';
 import { Menu, X, ArrowDownRight, ArrowUpRight } from 'lucide-react';
 
 const base = import.meta.env.BASE_URL;
 const img = (name: string) => `${base}images/${name}`;
 const productLinks = [
-  ['Formula', '#formula'], ['Saleem', '#saleem'], ['Prorid', '#prorid'], ['Thabit', '#thabit'],
+  ['Formula', '#formula'], ['Saleem', '#saleem'], ['Saleem Wipes', '#saleem-wipes'], ['Prorid', '#prorid'], ['Thabit', '#thabit'],
+];
+const saleemWipesFormats = [
+  ['saleem-wipes-slim-frosted.jpg', 'Slim pouch · frosted clear'],
+  ['saleem-wipes-slim-metallic.jpg', 'Slim pouch · metallic silver'],
+  ['saleem-wipes-flat-frosted.jpg', 'Flat pack · frosted clear'],
+  ['saleem-wipes-flat-metallic.jpg', 'Flat pack · metallic silver'],
+];
+const saleemWipesMoments = [
+  ['saleem-wipes-home.jpg', 'At home and in your bag'],
+  ['saleem-wipes-travel-car.jpg', 'Road trips and travel'],
+  ['saleem-wipes-body-refresh.jpg', 'Full-body refresh'],
+  ['saleem-wipes-racket-kit.jpg', 'Tennis and padel'],
+  ['saleem-wipes-court-bag.jpg', 'Court-side carry'],
+  ['saleem-wipes-post-sport.jpg', 'After sport and training'],
+  ['saleem-wipes-family-outdoors.jpg', 'Family and outdoor outings'],
+  ['saleem-wipes-flight.jpg', 'Long flights'],
+  ['saleem-wipes-camping.jpg', 'Desert trips and camping'],
+  ['saleem-wipes-everyday.jpg', 'Everyday freshness'],
+  ['saleem-wipes-beach.jpg', 'Beach and marine activities'],
 ];
 const sectors = [
   ['Water treatment', 'Potable water disinfection; Legionella control in water networks; pipeline and distribution biofilm removal; wastewater and sewage; tanks, reservoirs and storage.'],
@@ -30,7 +49,7 @@ const industries = [
 ];
 const services = [
   ['Advanced disinfection', 'Silver-stabilised hydrogen peroxide RID Solutions Formula in multiple concentrations for disinfection, sterilisation and water treatment.'],
-  ['Consumer hygiene and care', 'Saleem natural sanitiser, Prorid aligner cleanser and Thabit fragrance primer, available through pharmacies, clinics and retail.'],
+  ['Consumer hygiene and care', 'Saleem natural sanitiser spray and Wet Wipes, Prorid aligner cleanser and Thabit fragrance primer, available through pharmacies, clinics and retail.'],
   ['Custom hygiene programmes', 'Site-tailored programmes for disinfection, sterilisation, biofilm removal and microbial control.'],
   ['Dosing and fogging systems', 'Supply, installation and calibration of constant-dosing pumps, smart controls and fogging equipment.'],
   ['Consulting and compliance', 'Registration, Kuwait MOH support, hygiene planning, audits and regulatory documentation.'],
@@ -68,6 +87,14 @@ function openEmailDraft(event: FormEvent<HTMLFormElement>) {
 function App() {
   const [open, setOpen] = useState(false);
   const closeMenu = () => setOpen(false);
+  useEffect(() => {
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    if (!targetId) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   return (
     <main>
       <div className="topbar"><div className="wrap">KUWAIT-BASED · SCIENCE-LED · SERVING THE GULF AND BEYOND</div></div>
@@ -125,12 +152,13 @@ function App() {
         </div>
       </section>
       <section className="section" id="portfolio" style={{background:'#eae6dc'}}>
-        <div className="wrap"><SectionTitle eyebrow="Four distinct product lines" title="Purpose-built for every day and every scale." lead="From industrial water systems to personal care, each RID line answers a different hygiene need."/>
+        <div className="wrap"><SectionTitle eyebrow="Four product lines · five featured products" title="Purpose-built for every day and every scale." lead="From industrial water systems to personal care, each RID line answers a different hygiene need."/>
           <div className="product-strip">
             <a className="product-tile" href="#formula"><div><span className="mono">01 · Industrial</span><p/><b>RID Solutions Formula</b></div><p>Silver-stabilised hydrogen peroxide for water, air and surfaces.</p></a>
             <a className="product-tile" href="#saleem"><div><span className="mono">02 · Personal hygiene</span><p/><b>Saleem</b></div><p>45 ml all-natural, alcohol-free sanitiser for everyday use.</p></a>
-            <a className="product-tile" href="#prorid"><div><span className="mono">03 · Oral care</span><p/><b>Prorid</b></div><p>Five-minute natural clean for aligners, retainers and night guards.</p></a>
-            <a className="product-tile" href="#thabit"><div><span className="mono">04 · Fragrance care</span><p/><b>Thabit</b></div><p>An invisible preparatory mist for skin and fabric before fragrance.</p></a>
+            <a className="product-tile" href="#saleem-wipes"><div><span className="mono">03 · Personal hygiene</span><p/><b>Saleem Wet Wipes</b></div><p>Natural, alcohol-free sanitizer wipes for clean beyond the shower.</p></a>
+            <a className="product-tile" href="#prorid"><div><span className="mono">04 · Oral care</span><p/><b>Prorid</b></div><p>Five-minute natural clean for aligners, retainers and night guards.</p></a>
+            <a className="product-tile" href="#thabit"><div><span className="mono">05 · Fragrance care</span><p/><b>Thabit</b></div><p>An invisible preparatory mist for skin and fabric before fragrance.</p></a>
           </div>
         </div>
       </section>
@@ -169,8 +197,87 @@ function App() {
           <div className="image-row"><Photo name="saleem-home.png" alt="Saleem safety in everyday home context"/><Photo name="saleem-produce.png" alt="Fresh produce for Saleem food-safe use"/><Photo name="makeup-brush.png" alt="Makeup brush care use case"/></div>
         </div>
       </section>
+      <section className="product-section saleem-wipes-section" id="saleem-wipes">
+        <div className="wrap">
+          <div className="product-head">
+            <div><Label>03 · Waterless personal hygiene</Label><h2 className="product-name">Saleem<br/>Wet Wipes</h2></div>
+            <p className="lead">A little clean, wherever you go. Natural sanitizer wipes for every moment of life on the move.</p>
+          </div>
+          <div className="product-layout wipes-intro">
+            <div className="product-art wipes-hero-art"><Photo name="saleem-wipes-slim-frosted.jpg" alt="Original Saleem Wet Wipes slim frosted-clear pouch packaging" className="wipes-hero-image"/></div>
+            <div>
+              <Label>Clean beyond the shower</Label>
+              <h3 className="subhead wipes-tagline">No water. No rinse. Just freshness.</h3>
+              <p className="lead" style={{fontSize:15}}>Saleem Wet Wipes are natural sanitizer wipes for everyday cleanups at home, in your bag and wherever life takes you. Inspired by Saleem spray, they carry the same alcohol-free sanitizer positioning, with antibacterial and antiviral performance and 99.99% germ-kill. Each resealable pouch is built to be carried, opened and used in seconds.</p>
+              <div className="pill-row"><span className="pill">99.99% of germs killed</span><span className="pill">Antibacterial & antiviral</span><span className="pill">Alcohol-free · all natural</span><span className="pill">Resealable pouch</span></div>
+              <h3 className="subhead">From everyday wipe to full-body freshness</h3>
+              <p className="lead" style={{fontSize:15}}>Designed for body cleansing without water or rinsing, the wipes remove sweat and surface dirt, reduce odour through cleansing and leave a non-sticky finish. They offer a shower-free refresh after the gym, on a long flight, in the desert or at the beach. Saleem is positioned as a premium, functional personal hygiene solution—not a conventional wet wipe or baby wipe—and brings sanitizer-grade confidence to the whole body.</p>
+              <p className="fine">The product concept states that Saleem Wipes completed all required testing and are approved by the Ministry of Health.</p>
+            </div>
+          </div>
+
+          <h3 className="subhead">The original Saleem packaging</h3>
+          <p className="lead" style={{fontSize:15}}>Slim pouch and flat-pack formats are shown in the supplied frosted-clear and metallic-silver packaging. The original package artwork is presented unchanged.</p>
+          <div className="wipes-pack-grid">
+            {saleemWipesFormats.map(([file,caption])=><figure className="wipes-pack-card" key={file}><Photo name={file} alt={`Original Saleem Wet Wipes packaging: ${caption}`} className="wipes-pack-image"/><figcaption>{caption}</figcaption></figure>)}
+          </div>
+
+          <div className="split wipes-pack-details">
+            <div>
+              <h3 className="subhead">Saleem Active XL</h3>
+              <p className="lead" style={{fontSize:15}}>A full-body cleansing wipe for when shower facilities are unavailable. Each individually wrapped, single-use wipe measures 30 × 60 cm and uses a thick, soft, durable material.</p>
+              <Photo name="saleem-wipes-xl-sachet.jpg" alt="Original Saleem Active XL individually wrapped sachet packaging" className="wipes-detail-image"/>
+            </div>
+            <div>
+              <h3 className="subhead">Saleem Everyday</h3>
+              <p className="lead" style={{fontSize:15}}>A regular-size body wipe for convenient daily freshness. Each wipe measures 15 × 20 cm; packs contain 20 or 30 wipes and use resealable, portable packaging for frequent use.</p>
+              <Photo name="saleem-wipes-everyday-pouch.jpg" alt="Original Saleem Everyday resealable pouch packaging" className="wipes-detail-image"/>
+            </div>
+          </div>
+          <div className="wipes-pack-grid wipes-pack-grid-secondary">
+            <figure className="wipes-pack-card"><Photo name="saleem-wipes-xl-and-refill.jpg" alt="Original Saleem XL sachet shown with the larger multi-pack" className="wipes-pack-image"/><figcaption>Single large wipe and multi-pack</figcaption></figure>
+            <figure className="wipes-pack-card"><Photo name="saleem-wipes-everyday-pack.jpg" alt="Original Saleem Everyday pack with individual wipes" className="wipes-pack-image"/><figcaption>Everyday wipes in a resealable pack</figcaption></figure>
+          </div>
+          <p className="fine">Each individual sachet holds one large wet wipe. The larger pack is a zip bag containing several individually wrapped wipes.</p>
+
+          <h3 className="subhead">A reusable case, with refill pouches</h3>
+          <p className="lead" style={{fontSize:15}}>The product concept pairs the wipes with a refillable case: buy the case once, then restock it with Saleem Wipes refill pouches. The Adult Collection is described as a clean, minimal design in soft, modern colours for a desk, bag or wherever wipes are needed. The Kids Collection uses bright colour combinations, easy-to-spot details and an attachment for backpacks and strollers. Choose a case, add a Saleem pouch, then replace the pouch when empty.</p>
+
+          <h3 className="subhead">Key features</h3>
+          <div className="wipes-feature-grid">
+            {[['Waterless','No water and no rinsing.'],['Cleansing','Removes sweat and surface dirt.'],['Odour reduction','Freshness through cleansing.'],['Alcohol-free','Natural sanitizer positioning.'],['Soft and durable','Premium wipe material.'],['Non-sticky','Leaves a clean finish.'],['Fragrance-free option','For sensitive preferences.'],['For men and women','Convenient personal care.']].map(([title,copy])=><article className="card" key={title}><h3>{title}</h3><p>{copy}</p></article>)}
+          </div>
+
+          <h3 className="subhead">Made for everyday moments</h3>
+          <div className="wipes-occasion-grid">
+            {[
+              ['Gym & fitness','Post-workout cleansing when a shower is unavailable.','XL / Daily'],
+              ['Camping & outdoor activities','Hiking, desert trips and camping when water is limited.','XL / Daily'],
+              ['Travel','Long flights, road trips and airport transfers.','XL / Daily'],
+              ['Motorcycling & adventure','Long rides, off-road trips and outdoor adventures.','XL / Daily'],
+              ['Sports','Padel, tennis, football, running, cycling and more. Wipe away sweat and dust between games or before heading home.','XL / Daily'],
+              ['Family & outdoor outings','Freshen hands and arms at picnics, parks and school runs. Use as directed, with adult supervision for children.','Daily'],
+              ['Beach & marine activities','Refresh after swimming, boating and beach visits; remove sweat and salt.','XL / Daily'],
+              ['Everyday hygiene','Freshen up at work, between meetings or before social occasions.','Daily'],
+              ['Outdoor & field workers','Practical cleansing during long shifts in hot environments.','XL / Daily'],
+            ].map(([title,copy,format],i)=><article className="wipes-occasion" key={title}><span className="number">0{i+1} / {format}</span><h4>{title}</h4><p>{copy}</p></article>)}
+          </div>
+          <div className="wipes-moment-gallery" aria-label="Saleem Wet Wipes moments and uses">
+            {saleemWipesMoments.map(([file,caption])=><figure key={file}><Photo name={file} alt={`Saleem Wet Wipes: ${caption.toLowerCase()}`} className="wipes-moment-image"/><figcaption>{caption}</figcaption></figure>)}
+          </div>
+
+          <div className="split wipes-commercial">
+            <div><h3 className="subhead">Who it is made for</h3><p className="lead" style={{fontSize:15}}>Gym members, athletes, campers, travelers, motorcycle riders, chalet visitors, outdoor workers, office employees, families and everyday consumers. Corporate customers are an additional opportunity for recurring supply.</p></div>
+            <div><h3 className="subhead">Distribution opportunity</h3><p className="lead" style={{fontSize:15}}>Retail (B2C) target channels listed in the product concept: Boutiqaat, pharmacies, supermarkets, sporting-goods stores, camping-supply stores, petrol stations, convenience stores, e-commerce and motorcycle-accessory stores.</p><p className="lead" style={{fontSize:15}}>Corporate (B2B) target channels: gyms, sports clubs, airlines, hotels and resorts, camping operators, oil and gas companies, construction companies, corporate wellness programs and sporting-event organizers.</p></div>
+          </div>
+          <div className="wipes-launch">
+            <Label>Opportunity & launch approach</Label>
+            <p>The product concept identifies Kuwait and the GCC as relevant markets because of the hot climate, active fitness lifestyles, and camping and chalet culture. It proposes Saleem Active XL as the hero format and Saleem Everyday for frequent repeat purchases. Together with the reusable case and refill pouches, the range is intended to support consumer sales and recurring corporate supply.</p>
+          </div>
+        </div>
+      </section>
       <section className="product-section" id="prorid">
-        <div className="wrap"><div className="product-head"><div><Label>03 · Dental & orthodontic care</Label><h2 className="product-name">Prorid</h2></div><p className="lead">A natural, alcohol-free formula for clear aligners, retainers and night guards. A clear routine for clear devices.</p></div>
+        <div className="wrap"><div className="product-head"><div><Label>04 · Dental & orthodontic care</Label><h2 className="product-name">Prorid</h2></div><p className="lead">A natural, alcohol-free formula for clear aligners, retainers and night guards. A clear routine for clear devices.</p></div>
           <div className="product-layout"><div className="product-art"><Photo name="prorid-cleanser.png" alt="Prorid aligner cleanser and clear dental aligner"/></div><div>
             <div className="pill-row"><span className="pill">5-minute soak</span><span className="pill">99.9% odour-causing bacteria eliminated</span><span className="pill">0% alcohol</span><span className="pill">100% biodegradable</span><span className="pill">Halal</span></div>
             <h3 className="subhead">Clean devices. A fresher feel.</h3><ul className="list">{['Naturally cleans and whitens clear aligners, retainers and night guards, removing stains in five minutes.','Removes unpleasant odours, freshens breath and eliminates 99.9% of odour-causing bacteria without irritation.','Suitable for devices and cases; gentle and safe for the mouth in line with medical quality standards.','Works without harsh chemicals, protects devices and helps extend their life.','Scientifically tested, biodegradable and eco-friendly.','Recommended by thousands of satisfied users; sold in dental clinics and pharmacies across Kuwait.'].map(x=><li key={x}>{x}</li>)}</ul>
@@ -181,7 +288,7 @@ function App() {
         </div>
       </section>
       <section className="product-section" id="thabit">
-        <div className="wrap"><div className="product-head"><div><Label>04 · Fragrance care</Label><h2 className="product-name">Thabit</h2></div><p className="lead">The primer for scent. Not a deodorant. Not a perfume. The invisible foundation for lasting fragrance.</p></div>
+        <div className="wrap"><div className="product-head"><div><Label>05 · Fragrance care</Label><h2 className="product-name">Thabit</h2></div><p className="lead">The primer for scent. Not a deodorant. Not a perfume. The invisible foundation for lasting fragrance.</p></div>
           <div className="product-layout"><div className="product-art" style={{padding:0}}><Photo name="thabit-ritual.jpg" alt="Thabit fragrance primer as part of a fragrance ritual" style={{width:'100%',height:350,objectFit:'cover'}}/></div><div>
             <h3 className="subhead" style={{marginTop:0}}>A foundation for fragrance</h3><p className="lead" style={{fontSize:15}}>GCC heat and humidity speed evaporation. Skin oils can distort top notes, while food, smoke and sweat odours cling to skin and clothing. People may reapply expensive perfumes three to four times daily. Thabit is a preparatory mist that resets skin and fabric before perfume.</p>
             <div className="card-grid" style={{gridTemplateColumns:'1fr'}}><article className="card"><span className="number">01 / NEUTRALISE</span><h3>Odour neutralisation</h3><p>Removes odour-causing residue.</p></article><article className="card"><span className="number">02 / BALANCE</span><h3>Surface balancing</h3><p>Returns skin to natural comfort so fragrance stays true.</p></article><article className="card"><span className="number">03 / CONDITION</span><h3>Moisture conditioning</h3><p>Glycerin and aloe improve adhesion and slow scent fade.</p></article></div>
@@ -269,7 +376,7 @@ function App() {
               </div>
             </form>
           </div>
-          <div className="anchor-nav" aria-label="Explore company profile sections">{[['Company','#company'],['Vision & values','#vision'],['Services','#what-we-do'],['Formula','#formula'],['Saleem','#saleem'],['Prorid','#prorid'],['Thabit','#thabit'],['Applications','#sectors'],['Al Qassim study','#case-study'],['Evidence','#evidence'],['Industries','#industries'],['Partnerships','#partnerships'],['Approvals','#approvals']].map(([a,b])=><a key={a} href={b}>{a}</a>)}</div>
+          <div className="anchor-nav" aria-label="Explore company profile sections">{[['Company','#company'],['Vision & values','#vision'],['Services','#what-we-do'],['Formula','#formula'],['Saleem spray','#saleem'],['Saleem Wet Wipes','#saleem-wipes'],['Prorid','#prorid'],['Thabit','#thabit'],['Applications','#sectors'],['Al Qassim study','#case-study'],['Evidence','#evidence'],['Industries','#industries'],['Partnerships','#partnerships'],['Approvals','#approvals']].map(([a,b])=><a key={a} href={b}>{a}</a>)}</div>
         </div>
       </section>
       <footer className="footer"><div className="wrap footer-inner"><img src={img('rid-logo.png')} alt="RID mark" className="footer-mark"/><span>RID Solutions · Research In Development · Established 2020</span><a href="#home">Back to top ↑</a></div></footer>
