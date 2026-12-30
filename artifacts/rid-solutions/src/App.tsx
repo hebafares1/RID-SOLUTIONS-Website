@@ -233,9 +233,6 @@ function App() {
           </div>
           <p className="fine">Each individual sachet holds one large wet wipe. The larger pack is a zip bag containing several individually wrapped wipes.</p>
 
-          <h3 className="subhead">A reusable case, with refill pouches</h3>
-          <p className="lead" style={{fontSize:15}}>The product concept pairs the wipes with a refillable case: buy the case once, then restock it with Saleem Wipes refill pouches. The Adult Collection is described as a clean, minimal design in soft, modern colours for a desk, bag or wherever wipes are needed. The Kids Collection uses bright colour combinations, easy-to-spot details and an attachment for backpacks and strollers. Choose a case, add a Saleem pouch, then replace the pouch when empty.</p>
-
           <h3 className="subhead">Key features</h3>
           <div className="wipes-feature-grid">
             {[['Waterless','No water and no rinsing.'],['Cleansing','Removes sweat and surface dirt.'],['Odour reduction','Freshness through cleansing.'],['Alcohol-free','Natural sanitizer positioning.'],['Soft and durable','Premium wipe material.'],['Non-sticky','Leaves a clean finish.'],['Fragrance-free option','For sensitive preferences.'],['For men and women','Convenient personal care.']].map(([title,copy])=><article className="card" key={title}><h3>{title}</h3><p>{copy}</p></article>)}
