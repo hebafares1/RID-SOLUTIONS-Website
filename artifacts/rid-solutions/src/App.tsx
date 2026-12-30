@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode, type CSSProperties } from 'react';
 import { Menu, X, ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { Link, Route, Switch } from 'wouter';
+import NotFound from './pages/not-found';
 
 const base = import.meta.env.BASE_URL;
 const img = (name: string) => `${base}images/${name}`;
@@ -61,31 +63,68 @@ function Label({ children }: { children: ReactNode }) { return <span className="
 function SectionTitle({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return <div><Label>{eyebrow}</Label><h2 className="heading">{title}</h2>{lead && <p className="lead">{lead}</p>}</div>;
 }
-function App() {
+function SitePage({ isProducts }: { isProducts: boolean }) {
   const [open, setOpen] = useState(false);
   const closeMenu = () => setOpen(false);
   useEffect(() => {
+    const title = isProducts ? 'Our Products | RID Solutions' : 'RID Solutions | Science-driven hygiene, disinfection & personal care';
+    const description = isProducts
+      ? 'Explore RID Solutions Formula, Saleem sanitiser spray, Saleem Wet Wipes, Prorid aligner cleanser and Thabit fragrance primer. Research-led products developed in Kuwait.'
+      : 'Kuwait-based RID Solutions develops research-led hygiene, disinfection and personal care solutions for professional and everyday use.';
+    document.title = title;
+    const setMeta = (selector: string, content: string) => {
+      const element = document.querySelector<HTMLMetaElement>(selector);
+      if (element) element.content = content;
+    };
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', `${window.location.origin}${isProducts ? '/products' : '/'}`);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
     const targetId = decodeURIComponent(window.location.hash.slice(1));
-    if (!targetId) return;
+    if (!targetId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [isProducts]);
   return (
     <main>
       <div className="topbar"><div className="wrap">KUWAIT-BASED · SCIENCE-LED · SERVING THE GULF AND BEYOND</div></div>
       <header className="nav">
         <div className="wrap nav-inner">
-          <a href="#home" aria-label="RID Solutions home" onClick={closeMenu}><Photo name="brand-band.png" alt="RID Solutions — Research In Development" className="brand" /></a>
+          <Link href={isProducts ? '/#home' : '#home'} aria-label="RID Solutions home" onClick={closeMenu}><Photo name="brand-band.png" alt="RID Solutions — Research In Development" className="brand" /></Link>
           <button className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={19}/> : <Menu size={19}/>}</button>
           <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Main navigation">
-            <a href="#company" onClick={closeMenu}>Company</a><a href="#what-we-do" onClick={closeMenu}>What we do</a>
-            <div className="nav-products">{productLinks.map(([name,href])=><a className="nav-product" key={name} href={href} onClick={closeMenu}>{name}</a>)}</div>
-            <a href="#sectors" onClick={closeMenu}>Sectors</a><a href="#evidence" onClick={closeMenu}>Evidence</a><a href="#contact" onClick={closeMenu}>Contact</a>
+            <a href={isProducts ? '/#company' : '#company'} onClick={closeMenu}>Company</a>
+            <a href={isProducts ? '/#what-we-do' : '#what-we-do'} onClick={closeMenu}>What we do</a>
+            <Link href="/products" className="nav-products-link" data-testid="link-our-products-nav" onClick={closeMenu}>Our Products</Link>
+            {isProducts && <div className="nav-products">{productLinks.map(([name,href])=><a className="nav-product" key={name} href={href} data-testid={`link-product-nav-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} onClick={closeMenu}>{name}</a>)}</div>}
+            <a href={isProducts ? '/#sectors' : '#sectors'} onClick={closeMenu}>Sectors</a>
+            <a href={isProducts ? '/#evidence' : '#evidence'} onClick={closeMenu}>Evidence</a>
+            <a href={isProducts ? '/#contact' : '#contact'} onClick={closeMenu}>Contact</a>
           </nav>
         </div>
       </header>
+      {isProducts && <section className="products-hero">
+        <div className="wrap products-hero-inner">
+          <div className="products-hero-copy">
+            <Label>RID Solutions · Our products</Label>
+            <h1>Science for the<br/><em>everyday</em> and beyond.</h1>
+            <p>Five distinct solutions, one research-led standard. From industrial water systems to the small rituals that make a day feel better.</p>
+            <a className="btn" href="#portfolio" data-testid="button-explore-products">Explore the collection <ArrowDownRight size={16}/></a>
+          </div>
+          <div className="products-hero-art">
+            <Photo name="formula-product-range.png" alt="RID Solutions Formula product range" />
+            <div className="products-hero-note"><span className="mono">01—05 / KUWAIT DEVELOPED</span><p>Different needs.<br/>One careful approach.</p></div>
+          </div>
+        </div>
+      </section>}
+      {!isProducts && <>
       <section className="hero" id="home">
         <Photo name="laboratory.jpg" alt="Research work in a laboratory" className="hero-img" />
         <div className="wrap"><div className="hero-content">
@@ -128,17 +167,25 @@ function App() {
           </div>
         </div>
       </section>
-      <section className="section" id="portfolio" style={{background:'#eae6dc'}}>
+      </>}
+      {!isProducts && <section className="products-cta-section" id="portfolio">
+        <div className="wrap products-cta-inner">
+          <div><Label>Five featured products · four distinct lines</Label><h2 className="heading">One science.<br/>A range of ways to care.</h2></div>
+          <div><p className="lead">From industrial disinfection and water treatment to everyday hygiene, oral care and fragrance. Get to know the solutions developed by RID.</p><Link className="btn products-cta-button" href="/products" data-testid="button-our-products-cta">Our Products <ArrowUpRight size={16}/></Link></div>
+        </div>
+      </section>}
+      {isProducts && <section className="section products-index" id="portfolio" style={{background:'#eae6dc'}}>
         <div className="wrap"><SectionTitle eyebrow="Four product lines · five featured products" title="Purpose-built for every day and every scale." lead="From industrial water systems to personal care, each RID line answers a different hygiene need."/>
           <div className="product-strip">
-            <a className="product-tile" href="#formula"><div><span className="mono">01 · Industrial</span><p/><b>RID Solutions Formula</b></div><p>Silver-stabilised hydrogen peroxide for water, air and surfaces.</p></a>
-            <a className="product-tile" href="#saleem"><div><span className="mono">02 · Personal hygiene</span><p/><b>Saleem</b></div><p>45 ml all-natural, alcohol-free sanitiser for everyday use.</p></a>
-            <a className="product-tile" href="#saleem-wipes"><div><span className="mono">03 · Personal hygiene</span><p/><b>Saleem Wet Wipes</b></div><p>Natural, alcohol-free sanitizer wipes for clean beyond the shower.</p></a>
-            <a className="product-tile" href="#prorid"><div><span className="mono">04 · Oral care</span><p/><b>Prorid</b></div><p>Five-minute natural clean for aligners, retainers and night guards.</p></a>
-            <a className="product-tile" href="#thabit"><div><span className="mono">05 · Fragrance care</span><p/><b>Thabit</b></div><p>An invisible preparatory mist for skin and fabric before fragrance.</p></a>
+            <a className="product-tile" href="#formula" data-testid="link-product-formula"><div><span className="mono">01 · Industrial</span><p/><b>RID Solutions Formula</b></div><p>Silver-stabilised hydrogen peroxide for water, air and surfaces.</p></a>
+            <a className="product-tile" href="#saleem" data-testid="link-product-saleem"><div><span className="mono">02 · Personal hygiene</span><p/><b>Saleem</b></div><p>45 ml all-natural, alcohol-free sanitiser for everyday use.</p></a>
+            <a className="product-tile" href="#saleem-wipes" data-testid="link-product-saleem-wipes"><div><span className="mono">03 · Personal hygiene</span><p/><b>Saleem Wet Wipes</b></div><p>Natural, alcohol-free sanitizer wipes for clean beyond the shower.</p></a>
+            <a className="product-tile" href="#prorid" data-testid="link-product-prorid"><div><span className="mono">04 · Oral care</span><p/><b>Prorid</b></div><p>Five-minute natural clean for aligners, retainers and night guards.</p></a>
+            <a className="product-tile" href="#thabit" data-testid="link-product-thabit"><div><span className="mono">05 · Fragrance care</span><p/><b>Thabit</b></div><p>An invisible preparatory mist for skin and fabric before fragrance.</p></a>
           </div>
         </div>
-      </section>
+      </section>}
+      {isProducts && <>
       <section className="product-section" id="formula">
         <div className="wrap">
           <div className="product-head"><div><Label>01 · Industrial disinfection & water treatment</Label><h2 className="product-name">RID Solutions<br/>Formula</h2></div><p className="lead">Advanced silver-stabilised hydrogen peroxide: an ecological broad-spectrum disinfectant and biofilm remover for water, air and surfaces.</p></div>
@@ -215,14 +262,7 @@ function App() {
             {saleemWipesPhotos.map((file)=><Photo key={file} name={file} alt="" className="wipes-photo"/>)}
           </div>
 
-          <div className="split wipes-commercial">
-            <div><h3 className="subhead">Who it is made for</h3><p className="lead" style={{fontSize:15}}>Gym members, athletes, campers, travelers, motorcycle riders, chalet visitors, outdoor workers, office employees, families and everyday consumers. Corporate customers are an additional opportunity for recurring supply.</p></div>
-            <div><h3 className="subhead">Distribution opportunity</h3><p className="lead" style={{fontSize:15}}>Retail (B2C) target channels listed in the product concept: Boutiqaat, pharmacies, supermarkets, sporting-goods stores, camping-supply stores, petrol stations, convenience stores, e-commerce and motorcycle-accessory stores.</p><p className="lead" style={{fontSize:15}}>Corporate (B2B) target channels: gyms, sports clubs, airlines, hotels and resorts, camping operators, oil and gas companies, construction companies, corporate wellness programs and sporting-event organizers.</p></div>
-          </div>
-          <div className="wipes-launch">
-            <Label>Opportunity & launch approach</Label>
-            <p>The product concept identifies Kuwait and the GCC as relevant markets because of the hot climate, active fitness lifestyles, and camping and chalet culture. It proposes Saleem Active XL as the hero format and Saleem Everyday for frequent repeat purchases. Together with the reusable case and refill pouches, the range is intended to support consumer sales and recurring corporate supply.</p>
-          </div>
+          <p className="lead wipes-commercial-summary">Saleem Wet Wipes serve active consumers and corporate buyers across Kuwait and the GCC through channels such as pharmacies, supermarkets, gyms, airlines, hotels and outdoor retailers. Saleem Active XL leads the range, while Saleem Everyday supports frequent repeat purchases.</p>
         </div>
       </section>
       <section className="product-section" id="prorid">
@@ -246,6 +286,8 @@ function App() {
           <div className="image-row"><Photo name="thabit-on-the-go.jpg" alt="Thabit fragrance care on the go"/><Photo name="thabit-home.jpg" alt="Thabit fragrance primer at home"/><Photo name="thabit-ritual.jpg" alt="Thabit as part of a fragrance ritual"/></div>
         </div>
       </section>
+      </>}
+      {!isProducts && <>
       <section className="section" id="sectors">
         <div className="wrap"><SectionTitle eyebrow="Applications" title="One science. Many operating realities." lead="RID Solutions Formula is applied across these settings with the concentration and delivery method designed for the site."/>
           <div className="sector-grid">{sectors.map(([title,copy])=><article className="sector" key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div>
@@ -298,6 +340,7 @@ function App() {
           </div></div>
         </div>
       </section>
+      </>}
       <section className="section contact" id="contact">
         <div className="wrap">
           <div className="split"><div><Label>Contact RID Solutions</Label><h2 className="heading">Let’s find the right solution for your site.</h2><p className="lead">Talk directly with our team about your operation, product needs or technical information.</p></div>
@@ -308,11 +351,25 @@ function App() {
               <div className="contact-item"><span className="mono">Office</span><div>B8 Tower, 6th Floor, Unit 5,<br/>Ahmed Al Jaber Street, Sharq, Kuwait.</div></div>
             </div>
           </div>
-          <div className="anchor-nav" aria-label="Explore company profile sections">{[['Company','#company'],['Vision & values','#vision'],['Services','#what-we-do'],['Formula','#formula'],['Saleem spray','#saleem'],['Saleem Wet Wipes','#saleem-wipes'],['Prorid','#prorid'],['Thabit','#thabit'],['Applications','#sectors'],['Al Qassim study','#case-study'],['Evidence','#evidence'],['Industries','#industries'],['Partnerships','#partnerships'],['Approvals','#approvals']].map(([a,b])=><a key={a} href={b}>{a}</a>)}</div>
+          <div className="anchor-nav" aria-label="Explore company profile sections">{[['Company','/#company'],['Vision & values','/#vision'],['Services','/#what-we-do'],['Our products','/products'],['Applications','/#sectors'],['Al Qassim study','/#case-study'],['Evidence','/#evidence'],['Industries','/#industries'],['Partnerships','/#partnerships'],['Approvals','/#approvals']].map(([a,b])=><a key={a} href={b}>{a}</a>)}</div>
         </div>
       </section>
-      <footer className="footer"><div className="wrap footer-inner"><img src={img('rid-logo.png')} alt="RID mark" className="footer-mark"/><span>RID Solutions · Research In Development · Established 2020</span><a href="#home">Back to top ↑</a></div></footer>
+      <footer className="footer"><div className="wrap footer-inner"><img src={img('rid-logo.png')} alt="RID mark" className="footer-mark"/><span>RID Solutions · Research In Development · Established 2020</span><a href={isProducts ? '/#home' : '#home'}>Back to top ↑</a></div></footer>
     </main>
+  );
+}
+
+function App() {
+  return (
+    <Switch>
+      <Route path="/">
+        <SitePage isProducts={false} />
+      </Route>
+      <Route path="/products">
+        <SitePage isProducts={true} />
+      </Route>
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
