@@ -188,7 +188,7 @@ function App() {
             <h3 className="subhead">A gentle, multipurpose formula</h3><ul className="list">{['Free from alcohol, harsh chemicals, dyes and fragrances.','Profile claims safe for daily use on skin, children, toys, pet accessories, household surfaces and electronics without irritation.','Eliminates 99.9% of bacteria, viruses and mould on contact.','Food safe: can be sprayed directly on fruit and vegetables, especially berries, to reduce surface microbes and extend freshness; no rinse.','Makeup-brush-safe: removes bacteria and impurities without damaging bristles.','Breaks down to water and oxygen with no residue or harmful by-products.','Use in the kitchen, bathroom, office, car and gym.'].map(x=><li key={x}>{x}</li>)}</ul>
             <p className="lead" style={{fontSize:14,marginTop:18}}>Laboratory efficacy testing. Available in pharmacies and gas stations across Kuwait. Scientific details on request.</p>
           </div></div>
-          <div className="image-row"><Photo name="saleem-home.png" alt="Saleem safety in everyday home context"/><Photo name="saleem-produce.png" alt="Fresh produce for Saleem food-safe use"/><Photo name="makeup-brush.png" alt="Makeup brush care use case"/></div>
+          <div className="image-row"><Photo name="saleem-home.png" alt="Saleem safety in everyday home context" className="saleem-bottle-image"/><Photo name="saleem-produce.png" alt="Fresh produce for Saleem food-safe use"/><Photo name="makeup-brush.png" alt="Makeup brush care use case"/></div>
         </div>
       </section>
       <section className="product-section saleem-wipes-section" id="saleem-wipes">
