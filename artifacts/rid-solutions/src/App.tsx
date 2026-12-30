@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useState, type ReactNode, type CSSProperties } from 'react';
 import { Menu, X, ArrowDownRight, ArrowUpRight } from 'lucide-react';
 
 const base = import.meta.env.BASE_URL;
@@ -60,23 +60,6 @@ function Photo({ name, alt, className = '', style }: { name: string; alt: string
 function Label({ children }: { children: ReactNode }) { return <span className="eyebrow mono">{children}</span>; }
 function SectionTitle({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return <div><Label>{eyebrow}</Label><h2 className="heading">{title}</h2>{lead && <p className="lead">{lead}</p>}</div>;
-}
-function openEmailDraft(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const name = String(form.get('name') ?? '');
-  const email = String(form.get('email') ?? '');
-  const organization = String(form.get('organization') ?? '');
-  const message = String(form.get('message') ?? '');
-  const subject = encodeURIComponent(`Website enquiry from ${name}`);
-  const body = encodeURIComponent([
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Organization: ${organization || 'Not provided'}`,
-    '',
-    message,
-  ].join('\n'));
-  window.location.href = `mailto:ceo@rid-solutions.com?subject=${subject}&body=${body}`;
 }
 function App() {
   const [open, setOpen] = useState(false);
@@ -320,30 +303,13 @@ function App() {
       </section>
       <section className="section contact" id="contact">
         <div className="wrap">
-          <div className="split"><div><Label>Contact RID Solutions</Label><h2 className="heading">Let’s find the right solution for your site.</h2><p className="lead">Talk directly with our team about your operation, product needs or technical information.</p>
-            <a className="btn" href="tel:+96560076543">Call +965 60076543 <ArrowUpRight size={15}/></a></div>
+          <div className="split"><div><Label>Contact RID Solutions</Label><h2 className="heading">Let’s find the right solution for your site.</h2><p className="lead">Talk directly with our team about your operation, product needs or technical information.</p></div>
             <div className="contact-grid" style={{gridTemplateColumns:'1fr',gap:10,marginTop:0}}>
               <div className="contact-item"><span className="mono">Telephone</span><a href="tel:+96560076543">+965 60076543</a></div>
               <div className="contact-item"><span className="mono">Email</span><a href="mailto:ceo@rid-solutions.com">ceo@rid-solutions.com</a></div>
               <div className="contact-item"><span className="mono">Website</span><a href="https://www.rid-solutions.com" target="_blank" rel="noreferrer">www.rid-solutions.com</a></div>
               <div className="contact-item"><span className="mono">Office</span><div>B8 Tower, 6th Floor, Unit 5,<br/>Ahmed Al Jaber Street, Sharq, Kuwait.</div></div>
             </div>
-          </div>
-          <div className="contact-form-wrap">
-            <h3 className="subhead">Send an enquiry</h3>
-            <p className="form-note">This form opens a draft addressed to ceo@rid-solutions.com in your email app. Review the message and send it there.</p>
-            <form className="contact-form" onSubmit={openEmailDraft}>
-              <div className="contact-form-fields">
-                <label>Name<input name="name" autoComplete="name" required /></label>
-                <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-                <label className="form-wide">Organization (optional)<input name="organization" autoComplete="organization" /></label>
-                <label className="form-wide">How can we help?<textarea name="message" rows={5} required /></label>
-              </div>
-              <div className="form-footer">
-                <button className="btn" type="submit">Prepare email <ArrowUpRight size={15}/></button>
-                <span className="fine">Your message stays in your email app until you choose to send it.</span>
-              </div>
-            </form>
           </div>
           <div className="anchor-nav" aria-label="Explore company profile sections">{[['Company','#company'],['Vision & values','#vision'],['Services','#what-we-do'],['Formula','#formula'],['Saleem spray','#saleem'],['Saleem Wet Wipes','#saleem-wipes'],['Prorid','#prorid'],['Thabit','#thabit'],['Applications','#sectors'],['Al Qassim study','#case-study'],['Evidence','#evidence'],['Industries','#industries'],['Partnerships','#partnerships'],['Approvals','#approvals']].map(([a,b])=><a key={a} href={b}>{a}</a>)}</div>
         </div>

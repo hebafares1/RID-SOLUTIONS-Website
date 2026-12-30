@@ -152,18 +152,6 @@
 .contact a:hover { text-decoration:underline; }
 .contact-item { padding:17px 0; border-bottom:1px solid #3c585d; }
 .contact-item span { display:block; color:#a9c3bd; margin-bottom:6px; }
-.contact-form-wrap { margin-top:58px; }
-.contact-form-wrap .subhead { margin-top:0; color:#f7f3e9; font-size:26px; }
-.form-note { color:#c7d6d1; font-size:14px; line-height:1.6; }
-.contact-form { background:#f7f3e9; color:#17343a; padding:28px; margin-top:22px; }
-.contact-form-fields { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.contact-form label { display:grid; gap:8px; color:#28464a; font-size:13px; font-weight:700; }
-.contact-form input,.contact-form textarea { width:100%; border:1px solid #c9c4b8; border-radius:2px; padding:12px 13px; color:#17343a; background:#fff; font:inherit; font-weight:400; }
-.contact-form textarea { resize:vertical; min-height:130px; }
-.form-wide { grid-column:1 / -1; }
-.form-footer { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-top:20px; }
-.form-footer .fine { color:#526569; max-width:430px; }
-.contact-form .btn { cursor:pointer; font:700 13px var(--app-font-sans); }
 .footer { padding:26px 0; background:#10292e; color:#afc0bb; font-size:12px; }
 .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 .footer-inner a { color:#efad8d; text-decoration:none; }
@@ -186,7 +174,6 @@
   .product-strip{grid-template-columns:1fr 1fr}.product-head{align-items:flex-start;flex-direction:column}
  .values{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.image-row{grid-template-columns:1fr 1fr}.image-row img{height:155px}
  .evidence{grid-template-columns:1fr}.logo-grid{grid-template-columns:repeat(2,1fr)}.case img{height:260px}
- .contact-form-fields{grid-template-columns:1fr}.form-wide{grid-column:auto}.contact-form{padding:20px}
   .wipes-pack-grid,.wipes-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wipes-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wipes-pack-details{gap:28px}
