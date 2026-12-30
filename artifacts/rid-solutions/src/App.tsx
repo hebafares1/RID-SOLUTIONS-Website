@@ -224,12 +224,10 @@ function App() {
             <div>
               <h3 className="subhead">Saleem Everyday</h3>
               <p className="lead" style={{fontSize:15}}>A regular-size body wipe for convenient daily freshness. Each wipe measures 15 × 20 cm; packs contain 20 or 30 wipes and use resealable, portable packaging for frequent use.</p>
-              <Photo name="saleem-wipes-everyday-pouch.jpg" alt="Original Saleem Everyday resealable pouch packaging" className="wipes-detail-image"/>
             </div>
           </div>
           <div className="wipes-pack-grid wipes-pack-grid-secondary">
             <figure className="wipes-pack-card"><Photo name="saleem-wipes-xl-and-refill.jpg" alt="Original Saleem XL sachet shown with the larger multi-pack" className="wipes-pack-image"/><figcaption>Single large wipe and multi-pack</figcaption></figure>
-            <figure className="wipes-pack-card"><Photo name="saleem-wipes-everyday-pack.jpg" alt="Original Saleem Everyday pack with individual wipes" className="wipes-pack-image"/><figcaption>Everyday wipes in a resealable pack</figcaption></figure>
           </div>
           <p className="fine">Each individual sachet holds one large wet wipe. The larger pack is a zip bag containing several individually wrapped wipes.</p>
 
