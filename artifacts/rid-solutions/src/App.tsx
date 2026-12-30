@@ -9,6 +9,7 @@ const productLinks = [
 const saleemWipesFormats = [
   ['saleem-wipes-slim-frosted.jpg', 'Slim pouch · frosted clear'],
   ['saleem-wipes-flat-frosted.jpg', 'Flat pack · frosted clear'],
+  ['saleem-wipes-xl-and-refill.jpg', 'Single large wipe and multi-pack'],
 ];
 const saleemWipesPhotos = [
   'saleem-wipes-home.jpg',
@@ -214,6 +215,7 @@ function App() {
           <div className="wipes-pack-grid">
             {saleemWipesFormats.map(([file,caption])=><figure className="wipes-pack-card" key={file}><Photo name={file} alt={`Original Saleem Wet Wipes packaging: ${caption}`} className="wipes-pack-image"/><figcaption>{caption}</figcaption></figure>)}
           </div>
+          <p className="fine">Each individual sachet holds one large wet wipe. The larger pack is a zip bag containing several individually wrapped wipes.</p>
 
           <div className="split wipes-pack-details">
             <div>
@@ -225,11 +227,6 @@ function App() {
               <p className="lead" style={{fontSize:15}}>A regular-size body wipe for convenient daily freshness. Each wipe measures 15 × 20 cm; packs contain 20 or 30 wipes and use resealable, portable packaging for frequent use.</p>
             </div>
           </div>
-          <div className="wipes-pack-grid wipes-pack-grid-secondary">
-            <figure className="wipes-pack-card"><Photo name="saleem-wipes-xl-and-refill.jpg" alt="Original Saleem XL sachet shown with the larger multi-pack" className="wipes-pack-image"/><figcaption>Single large wipe and multi-pack</figcaption></figure>
-          </div>
-          <p className="fine">Each individual sachet holds one large wet wipe. The larger pack is a zip bag containing several individually wrapped wipes.</p>
-
           <h3 className="subhead">Key features</h3>
           <div className="wipes-feature-grid">
             {[['Waterless','No water and no rinsing.'],['Cleansing','Removes sweat and surface dirt.'],['Odour reduction','Freshness through cleansing.'],['Alcohol-free','Natural sanitizer positioning.'],['Soft and durable','Premium wipe material.'],['Non-sticky','Leaves a clean finish.'],['Fragrance-free option','For sensitive preferences.'],['For men and women','Convenient personal care.']].map(([title,copy])=><article className="card" key={title}><h3>{title}</h3><p>{copy}</p></article>)}
