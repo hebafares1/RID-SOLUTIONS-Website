@@ -10,13 +10,13 @@ const saleemWipesFormats = [
   ['saleem-wipes-slim-frosted.jpg', 'Slim pouch · frosted clear'],
   ['saleem-wipes-flat-frosted.jpg', 'Flat pack · frosted clear'],
 ];
-const saleemWipesMoments = [
-  ['saleem-wipes-home.jpg', 'At home and in your bag'],
-  ['saleem-wipes-travel-car.jpg', 'Road trips and travel'],
-  ['saleem-wipes-body-refresh.jpg', 'Full-body refresh'],
-  ['saleem-wipes-racket-kit.jpg', 'Tennis and padel'],
-  ['saleem-wipes-post-sport.jpg', 'After sport and training'],
-  ['saleem-wipes-flight.jpg', 'Long flights'],
+const saleemWipesPhotos = [
+  'saleem-wipes-home.jpg',
+  'saleem-wipes-travel-car.jpg',
+  'saleem-wipes-body-refresh.jpg',
+  'saleem-wipes-racket-kit.jpg',
+  'saleem-wipes-post-sport.jpg',
+  'saleem-wipes-flight.jpg',
 ];
 const sectors = [
   ['Water treatment', 'Potable water disinfection; Legionella control in water networks; pipeline and distribution biofilm removal; wastewater and sewage; tanks, reservoirs and storage.'],
@@ -237,23 +237,8 @@ function App() {
           <div className="wipes-feature-grid">
             {[['Waterless','No water and no rinsing.'],['Cleansing','Removes sweat and surface dirt.'],['Odour reduction','Freshness through cleansing.'],['Alcohol-free','Natural sanitizer positioning.'],['Soft and durable','Premium wipe material.'],['Non-sticky','Leaves a clean finish.'],['Fragrance-free option','For sensitive preferences.'],['For men and women','Convenient personal care.']].map(([title,copy])=><article className="card" key={title}><h3>{title}</h3><p>{copy}</p></article>)}
           </div>
-
-          <h3 className="subhead">Made for everyday moments</h3>
-          <div className="wipes-occasion-grid">
-            {[
-              ['Gym & fitness','Post-workout cleansing when a shower is unavailable.','XL / Daily'],
-              ['Camping & outdoor activities','Hiking, desert trips and camping when water is limited.','XL / Daily'],
-              ['Travel','Long flights, road trips and airport transfers.','XL / Daily'],
-              ['Motorcycling & adventure','Long rides, off-road trips and outdoor adventures.','XL / Daily'],
-              ['Sports','Padel, tennis, football, running, cycling and more. Wipe away sweat and dust between games or before heading home.','XL / Daily'],
-              ['Family & outdoor outings','Freshen hands and arms at picnics, parks and school runs. Use as directed, with adult supervision for children.','Daily'],
-              ['Beach & marine activities','Refresh after swimming, boating and beach visits; remove sweat and salt.','XL / Daily'],
-              ['Everyday hygiene','Freshen up at work, between meetings or before social occasions.','Daily'],
-              ['Outdoor & field workers','Practical cleansing during long shifts in hot environments.','XL / Daily'],
-            ].map(([title,copy,format],i)=><article className="wipes-occasion" key={title}><span className="number">0{i+1} / {format}</span><h4>{title}</h4><p>{copy}</p></article>)}
-          </div>
-          <div className="wipes-moment-gallery" aria-label="Saleem Wet Wipes moments and uses">
-            {saleemWipesMoments.map(([file,caption])=><figure key={file}><Photo name={file} alt={`Saleem Wet Wipes: ${caption.toLowerCase()}`} className="wipes-moment-image"/><figcaption>{caption}</figcaption></figure>)}
+          <div className="wipes-photo-gallery" id="saleem-wipes-photo-gallery" aria-hidden="true">
+            {saleemWipesPhotos.map((file)=><Photo key={file} name={file} alt="" className="wipes-photo"/>)}
           </div>
 
           <div className="split wipes-commercial">
