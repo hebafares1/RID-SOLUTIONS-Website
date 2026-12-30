@@ -219,7 +219,6 @@ function App() {
             <div>
               <h3 className="subhead">Saleem Active XL</h3>
               <p className="lead" style={{fontSize:15}}>A full-body cleansing wipe for when shower facilities are unavailable. Each individually wrapped, single-use wipe measures 30 × 60 cm and uses a thick, soft, durable material.</p>
-              <Photo name="saleem-wipes-xl-sachet.jpg" alt="Original Saleem Active XL individually wrapped sachet packaging" className="wipes-detail-image"/>
             </div>
             <div>
               <h3 className="subhead">Saleem Everyday</h3>
