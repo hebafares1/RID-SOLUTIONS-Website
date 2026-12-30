@@ -227,9 +227,7 @@ function SitePage({ isProducts }: { isProducts: boolean }) {
             <div><Label>03 · Waterless personal hygiene</Label><h2 className="product-name">Saleem<br/>Wet Wipes</h2></div>
             <p className="lead">A little clean, wherever you go. Natural sanitizer wipes for every moment of life on the move.</p>
           </div>
-          <div className="product-layout wipes-intro">
-            <div className="product-art wipes-hero-art"><Photo name="saleem-wipes-slim-frosted.jpg" alt="Original Saleem Wet Wipes slim frosted-clear pouch packaging" className="wipes-hero-image"/></div>
-            <div>
+          <div className="wipes-intro">
               <Label>Clean beyond the shower</Label>
               <h3 className="subhead wipes-tagline">No water. No rinse. Just freshness.</h3>
               <p className="lead" style={{fontSize:15}}>Saleem Wet Wipes are natural sanitizer wipes for everyday cleanups at home, in your bag and wherever life takes you. Inspired by Saleem spray, they carry the same alcohol-free sanitizer positioning, with antibacterial and antiviral performance and 99.99% germ-kill. Each resealable pouch is built to be carried, opened and used in seconds.</p>
@@ -237,7 +235,6 @@ function SitePage({ isProducts }: { isProducts: boolean }) {
               <h3 className="subhead">From everyday wipe to full-body freshness</h3>
               <p className="lead" style={{fontSize:15}}>Designed for body cleansing without water or rinsing, the wipes remove sweat and surface dirt, reduce odour through cleansing and leave a non-sticky finish. They offer a shower-free refresh after the gym, on a long flight, in the desert or at the beach. Saleem is positioned as a premium, functional personal hygiene solution—not a conventional wet wipe or baby wipe—and brings sanitizer-grade confidence to the whole body.</p>
               <p className="fine">The product concept states that Saleem Wipes completed all required testing and are approved by the Ministry of Health.</p>
-            </div>
           </div>
 
           <div className="wipes-pack-grid">

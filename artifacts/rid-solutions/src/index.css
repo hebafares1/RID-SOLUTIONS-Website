@@ -86,9 +86,7 @@
 .product-tile:nth-child(2){border-color:#6e9ac3}.product-tile:nth-child(3){border-color:#8294a3}.product-tile:nth-child(4){border-color:#202b36}.product-tile:nth-child(5){border-color:#899578}
 .product-tile b { font:700 24px var(--app-font-serif); }
 .product-tile p { color:#5a6b6e; font-size:13px; line-height:1.5; }
-.wipes-intro { align-items:center; }
-.wipes-hero-art { min-height:400px; background:#e5e4e0; }
-.wipes-hero-image { display:block; width:100%; max-height:370px; object-fit:contain; }
+.wipes-intro { max-width:900px; margin-inline:auto; }
 .wipes-tagline { margin-top:12px; color:#356f9d; font-size:clamp(1.5rem,3vw,2.25rem); }
 .wipes-pack-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px; }
 .wipes-pack-card { min-width:0; margin:0; padding:13px; background:#f7f5f0; border:1px solid #ddd8ce; }
