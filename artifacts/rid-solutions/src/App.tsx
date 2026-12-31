@@ -348,7 +348,6 @@ function SitePage({ isProducts }: { isProducts: boolean }) {
             <div className="contact-grid" style={{gridTemplateColumns:'1fr',gap:10,marginTop:0}}>
               <div className="contact-item"><span className="mono">Telephone</span><a href="tel:+96560076543">+965 60076543</a></div>
               <div className="contact-item"><span className="mono">Email</span><a href="mailto:ceo@rid-solutions.com">ceo@rid-solutions.com</a></div>
-              <div className="contact-item"><span className="mono">Website</span><a href="https://www.rid-solutions.com" target="_blank" rel="noreferrer">www.rid-solutions.com</a></div>
               <div className="contact-item"><span className="mono">Office</span><div>B8 Tower, 6th Floor, Unit 5,<br/>Ahmed Al Jaber Street, Sharq, Kuwait.</div></div>
             </div>
           </div>
