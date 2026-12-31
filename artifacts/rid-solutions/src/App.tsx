@@ -131,9 +131,11 @@ function SitePage({ isProducts }: { isProducts: boolean }) {
           <span className="hero-brandline"><Photo name="rid-mark.png" alt="" className="hero-mark"/><span className="mono">Research in Development · Established 2020</span></span>
           <h1>Better hygiene.<br/>Built on science.</h1>
           <p>Science-driven, all-natural and eco-friendly hygiene, disinfection and personal care solutions, developed in Kuwait for the world.</p>
-          <Link className="btn" href="/products" data-testid="button-explore-our-products">Explore Our Products <ArrowUpRight size={16}/></Link>
-          <a className="btn btn-outline" href="#company">Discover RID <ArrowDownRight size={16}/></a>
-          <a className="btn btn-outline" href="#contact">Talk to our team <ArrowUpRight size={15}/></a>
+          <div className="hero-actions">
+            <Link className="btn" href="/products" data-testid="button-explore-our-products">Explore Our Products <ArrowUpRight size={16}/></Link>
+            <a className="btn btn-outline" href="#company">Discover RID <ArrowDownRight size={16}/></a>
+            <a className="btn btn-outline" href="#contact">Talk to our team <ArrowUpRight size={15}/></a>
+          </div>
         </div></div>
       </section>
       <div className="wrap stats" aria-label="RID Solutions at a glance">

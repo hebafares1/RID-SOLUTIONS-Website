@@ -54,6 +54,8 @@
 .hero-content { position:relative; z-index:1; padding:94px 0 80px; max-width:740px; }
 .hero h1 { font:600 clamp(3.3rem,7vw,6.7rem)/.98 var(--app-font-serif); letter-spacing:-.07em; margin:18px 0 25px; }
 .hero p { font-size:19px; max-width:660px; line-height:1.65; color:#d7e3df; }
+.hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px; }
+.hero-actions .btn-outline { margin-left:0; }
 .hero .mono { color:#b2d2c9; }
 .hero-brandline { display:flex; align-items:center; gap:9px; }
 .hero-mark { width:29px; height:29px; object-fit:contain; }
@@ -164,6 +166,7 @@
  .nav-links.open{display:flex}.nav-products{border:0;padding:10px 0 0;border-top:1px solid #ddd7ca;flex-wrap:wrap}
  .hero-img{width:100%;opacity:.28}.hero:after{background:linear-gradient(90deg,rgba(23,52,58,.97),rgba(23,52,58,.65))}
  .hero-content{padding:76px 0 68px}.hero h1{font-size:clamp(3.1rem,16vw,5rem)}.hero p{font-size:16px}
+ .hero-actions{align-items:flex-start;flex-direction:column}
  .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #d5cfc3}
  .split,.product-layout,.case,.contact-grid{grid-template-columns:1fr;gap:30px}.card-grid,.sector-grid{grid-template-columns:1fr 1fr}
   .product-strip{grid-template-columns:1fr 1fr}.product-head{align-items:flex-start;flex-direction:column}
@@ -173,7 +176,7 @@
   .wipes-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wipes-pack-details{gap:28px}
 }
-@media(max-width:430px){.card-grid,.sector-grid{grid-template-columns:1fr}.product-strip{grid-template-columns:1fr 1fr}.btn{padding:12px 13px}.btn-outline{margin:12px 0 0}.hero .btn{margin-left:0;margin-right:8px}.values{grid-template-columns:1fr}.image-row{grid-template-columns:1fr}.image-row img{height:190px}.wipes-pack-grid,.wipes-feature-grid{grid-template-columns:1fr}.wipes-pack-image{height:225px}.wipes-photo-gallery{grid-template-columns:1fr}.wipes-photo{height:230px}}
+@media(max-width:430px){.card-grid,.sector-grid{grid-template-columns:1fr}.product-strip{grid-template-columns:1fr 1fr}.btn{padding:12px 13px}.btn-outline{margin:12px 0 0}.hero-actions .btn{margin:0}.values{grid-template-columns:1fr}.image-row{grid-template-columns:1fr}.image-row img{height:190px}.wipes-pack-grid,.wipes-feature-grid{grid-template-columns:1fr}.wipes-pack-image{height:225px}.wipes-photo-gallery{grid-template-columns:1fr}.wipes-photo{height:230px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 /* The products destination extends the established RID editorial system. */
